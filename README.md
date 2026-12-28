@@ -121,6 +121,8 @@ bun run dev        # http://localhost:3000
 | `bun run build` | Production build |
 | `bun run start` | Serve the production build |
 
+**Deploying your own copy:** on Vercel, import your fork and it works as is. Elsewhere, set `SITE_URL` to your public address so link previews and the sitemap point to the right place. Site name and description live in `src/lib/site.ts`.
+
 > 🔒 **No account, no server, no database.** Everything you log is stored in your browser's `localStorage`. Clearing site data starts fresh, and nothing syncs between devices.
 
 ---
