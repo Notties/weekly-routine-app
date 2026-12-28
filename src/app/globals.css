@@ -1,0 +1,433 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Design system: Custom — Accent Blue · Gray Warm · Radius 12px · Spacing 4.5px · Inter
+ * ใช้ token ผ่าน utility ของ Tailwind เท่านั้น (bg-primary, text-muted-foreground …)
+ * โหมดสว่างอย่างเดียว ไม่มี dark:
+ */
+
+/* ───────── Radix data-state variants ───────── */
+@custom-variant data-open {
+  &:where([data-state="open"]) {
+    @slot;
+  }
+}
+@custom-variant data-closed {
+  &:where([data-state="closed"]) {
+    @slot;
+  }
+}
+@custom-variant data-checked {
+  &:where([data-state="checked"]) {
+    @slot;
+  }
+}
+@custom-variant data-unchecked {
+  &:where([data-state="unchecked"]) {
+    @slot;
+  }
+}
+@custom-variant data-active {
+  &:where([data-state="active"]) {
+    @slot;
+  }
+}
+
+/* ───────── Theme → utilities ───────── */
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-plex-thai), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-ui: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint-foreground: var(--faint-foreground);
+  --color-icon: var(--icon);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-scrollbar: var(--scrollbar);
+  --color-subtle: var(--subtle);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-chart-1: var(--chart-1);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-overlay: var(--overlay);
+
+  --color-tag-gray: var(--tag-gray);
+  --color-tag-gray-foreground: var(--tag-gray-foreground);
+  --color-tag-brown: var(--tag-brown);
+  --color-tag-brown-foreground: var(--tag-brown-foreground);
+  --color-tag-orange: var(--tag-orange);
+  --color-tag-orange-foreground: var(--tag-orange-foreground);
+  --color-tag-yellow: var(--tag-yellow);
+  --color-tag-yellow-foreground: var(--tag-yellow-foreground);
+  --color-tag-green: var(--tag-green);
+  --color-tag-green-foreground: var(--tag-green-foreground);
+  --color-tag-blue: var(--tag-blue);
+  --color-tag-blue-foreground: var(--tag-blue-foreground);
+  --color-tag-purple: var(--tag-purple);
+  --color-tag-purple-foreground: var(--tag-purple-foreground);
+  --color-tag-pink: var(--tag-pink);
+  --color-tag-pink-foreground: var(--tag-pink-foreground);
+  --color-tag-red: var(--tag-red);
+  --color-tag-red-foreground: var(--tag-red-foreground);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 3);
+
+  --shadow-popover: var(--shadow-popover-value);
+  --shadow-dialog: var(--shadow-dialog-value);
+
+  --transition-duration-stagger: var(--duration-stagger);
+  --transition-duration-micro: var(--duration-micro);
+  --transition-duration-quick: var(--duration-quick);
+  --transition-duration-fast: var(--duration-fast);
+  --transition-duration-medium: var(--duration-medium);
+  --transition-duration-slow: var(--duration-slow);
+  --transition-duration-very-slow: var(--duration-very-slow);
+}
+
+@theme {
+  --spacing: 0.28125rem;
+
+  /* Type scale — ภาษาไทยต้องการ line-height ≥ 1.5 กันวรรณยุกต์โดนตัด */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1.5;
+  --text-xs--line-height: 1.5;
+  --text-sm--line-height: 1.5;
+  --text-base--line-height: 1.5;
+  --text-lg--line-height: 1.5;
+  --text-xl--line-height: 1.5;
+  --text-2xl--line-height: 1.4;
+  --text-title: 1.625rem;
+  --text-title--line-height: 1.45;
+  --text-title--font-weight: 600;
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.35;
+  --text-display--font-weight: 700;
+
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);
+  --ease-linear: linear;
+
+  --animate-skeleton: skeleton 1s linear infinite;
+  --animate-text-reveal: text-reveal 500ms cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--text-reveal-step, 0) * 40ms) both;
+  --animate-page-in: page-in 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-collapsible-down: collapsible-down 250ms
+    cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-collapsible-up: collapsible-up 250ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Panel reveal (Sheet): เปิด 400ms · ปิด 350ms */
+  --animate-overlay-in: fade-in 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-overlay-out: fade-out 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-sheet-in-bottom: sheet-in-bottom 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-sheet-out-bottom: sheet-out-bottom 350ms
+    cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-sheet-in-right: sheet-in-right 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-sheet-out-right: sheet-out-right 350ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Menu dropdown (Select): เปิด 250ms · ปิด 150ms */
+  --animate-dropdown-in: dropdown-in 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-dropdown-out: dropdown-out 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ───────── Tokens ───────── */
+:root {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --foreground: #2c2c2b;
+  --card: #ffffff;
+  --card-foreground: #2c2c2b;
+  --popover: #ffffff;
+  --popover-foreground: #2c2c2b;
+  --muted: #f9f8f7;
+  --muted-foreground: #706e69;
+  --faint-foreground: #928f8b;
+  --icon: #8e8b86;
+  --secondary: #f2f1ef;
+  --secondary-foreground: #2c2c2b;
+  --accent: rgba(55, 53, 47, 0.06);
+  --accent-foreground: #2c2c2b;
+  --border: #f0efed;
+  --input: #e6e5e3;
+  --input-background: rgba(84, 72, 49, 0.04);
+  --switch-background: #dbdad6;
+  --scrollbar: #d3d1cb;
+  --subtle: rgba(84, 72, 49, 0.12);
+  --subtle-foreground: #8e8b86;
+  --sidebar: #f9f8f7;
+  --sidebar-foreground: #5f5e59;
+  --sidebar-accent: rgba(55, 53, 47, 0.06);
+  --sidebar-accent-foreground: #2c2c2b;
+  --sidebar-border: #f0efed;
+  --primary: #1f74c8;
+  --primary-hover: #1b66b0;
+  --primary-foreground: #ffffff;
+  --ring: #1f74c8;
+  --link: #1f74c8;
+  --info: color-mix(in srgb, #1f74c8 10%, transparent);
+  --info-foreground: #1d6bb8;
+  --selection: color-mix(in srgb, #1f74c8 28%, transparent);
+  --sidebar-primary: #1f74c8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-ring: #1f74c8;
+  --chart-1: #1f74c8;
+
+  --destructive: #d13a3a;
+  --destructive-foreground: #ffffff;
+  --success: #dbecdd;
+  --success-foreground: #448361;
+  --warning: #fbecdd;
+  --warning-foreground: #d9730d;
+  --overlay: rgba(15, 15, 15, 0.6);
+
+  --tag-gray: #f1f1ef;
+  --tag-gray-foreground: #6f6e6c;
+  --tag-brown: #f4eeee;
+  --tag-brown-foreground: #91624c;
+  --tag-orange: #fbecdd;
+  --tag-orange-foreground: #a6580a;
+  --tag-yellow: #fbf3db;
+  --tag-yellow-foreground: #916822;
+  --tag-green: #edf3ec;
+  --tag-green-foreground: #3f795a;
+  --tag-blue: #e7f3f8;
+  --tag-blue-foreground: #2f749c;
+  --tag-purple: #f6f3f9;
+  --tag-purple-foreground: #885fa6;
+  --tag-pink: #faf1f5;
+  --tag-pink-foreground: #b54782;
+  --tag-red: #fdebec;
+  --tag-red-foreground: #b6413d;
+
+  --radius: 0.75rem;
+
+  --shadow-popover-value: 0 0 0 1px rgba(15, 15, 15, 0.05),
+    0 3px 6px rgba(15, 15, 15, 0.1), 0 9px 24px rgba(15, 15, 15, 0.2);
+  --shadow-dialog-value: 0 0 0 1px rgba(15, 15, 15, 0.05),
+    0 5px 10px rgba(15, 15, 15, 0.1), 0 15px 40px rgba(15, 15, 15, 0.2);
+
+  /* Motion (transitions.dev) */
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-slow: 400ms;
+  --duration-very-slow: 500ms;
+  --distance-micro: 4px;
+  --distance-small: 6px;
+  --distance-base: 8px;
+  --distance-medium: 12px;
+  --distance-large: 30px;
+  --scale-large: 0.96;
+  --scale-medium: 0.97;
+  --scale-small: 0.98;
+  --scale-tiny: 0.99;
+  --blur-small: 2px;
+  --blur-medium: 3px;
+  --blur-large: 8px;
+
+  /* โครงแอป (มือถืออย่างเดียว) */
+  --bottom-nav-height: 3.75rem;
+  --toast-offset-bottom: calc(
+    var(--bottom-nav-height) + env(safe-area-inset-bottom) + 0.75rem
+  );
+}
+
+/* ───────── Base ───────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--selection);
+  }
+  * {
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+}
+
+/* reicon วาดเส้น 1.5 — เติม stroke 0.25 ให้หนา 1.75 ตามสเปก */
+.reicon [fill="currentColor"] {
+  stroke: currentColor;
+  stroke-width: 0.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+/* เผื่อ safe-area บนมือถือ (notch / home indicator) */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* ───────── Keyframes ───────── */
+@keyframes skeleton {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes text-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-medium));
+    filter: blur(var(--blur-medium));
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-base));
+    filter: blur(var(--blur-medium));
+  }
+}
+
+@keyframes collapsible-down {
+  from {
+    height: 0;
+    opacity: 0;
+    filter: blur(var(--blur-small));
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+  }
+}
+
+@keyframes collapsible-up {
+  from {
+    height: var(--radix-collapsible-content-height);
+  }
+  to {
+    height: 0;
+    opacity: 0;
+    filter: blur(var(--blur-small));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Sheet: เลื่อนเข้า 100px + จาง + เบลอ 2px (เปิด 400ms · ปิด 350ms) */
+@keyframes sheet-in-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+    filter: blur(var(--blur-small));
+  }
+}
+@keyframes sheet-out-bottom {
+  to {
+    opacity: 0;
+    transform: translateY(100px);
+    filter: blur(var(--blur-small));
+  }
+}
+@keyframes sheet-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+    filter: blur(var(--blur-small));
+  }
+}
+@keyframes sheet-out-right {
+  to {
+    opacity: 0;
+    transform: translateX(100px);
+    filter: blur(var(--blur-small));
+  }
+}
+
+/* Menu dropdown: ขยายจาก 97% (250ms) · หดเหลือ 99% (150ms) */
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--scale-medium));
+  }
+}
+@keyframes dropdown-out {
+  to {
+    opacity: 0;
+    transform: scale(var(--scale-tiny));
+  }
+}
+
+/* เคารพ reduced motion ทั้งแอป (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
