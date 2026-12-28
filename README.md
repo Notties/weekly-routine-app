@@ -6,7 +6,7 @@
 
 For anyone losing fat while keeping muscle who wants every day planned without thinking about it.
 
-[**Live demo**](https://knot-routine.vercel.app) · [Getting started](#-getting-started) · [Contributing](CONTRIBUTING.md)
+[**Live demo**](https://weekly-routine-app-theta.vercel.app) · [Getting started](#-getting-started) · [Contributing](CONTRIBUTING.md)
 
 [![CI](https://github.com/Notties/weekly-routine-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Notties/weekly-routine-app/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
